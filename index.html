@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Небесные фонарики желаний</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:wght@300;400;500&family=Dancing+Script:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+</head>
+<body>
+    <!-- Основной Canvas для всей анимации -->
+    <canvas id="skyCanvas"></canvas>
+    
+    <!-- Контент поверх Canvas -->
+    <main class="content">
+        <header class="header">
+            <h1 class="title" id="title">Любимая, загадай желание...</h1>
+            <p class="subtitle">Напиши его ниже и отпусти в ночное небо</p>
+        </header>
+        
+        <!-- Панель управления -->
+        <div class="controls">
+            <div class="input-group">
+                <textarea 
+                    id="wishInput" 
+                    class="wish-input" 
+                    placeholder="Твое самое сокровенное желание..." 
+                    aria-label="Поле для ввода желания"
+                    maxlength="140"
+                    rows="3"
+                ></textarea>
+                <div class="input-hint">Максимум 140 символов</div>
+            </div>
+            
+            <!-- Выбор типа фонарика -->
+            <div class="lantern-types">
+                <div class="lantern-type-label">Выбери тип фонарика:</div>
+                <div class="lantern-type-options">
+                    <button class="lantern-type-btn active" data-type="classic" aria-label="Классический оранжевый фонарик">
+                        <span class="lantern-type-icon">🏮</span>
+                        <span class="lantern-type-name">Классический</span>
+                    </button>
+                    <button class="lantern-type-btn" data-type="blue" aria-label="Синий фонарик с холодным свечением">
+                        <span class="lantern-type-icon">🔵</span>
+                        <span class="lantern-type-name">Синий</span>
+                    </button>
+                    <button class="lantern-type-btn" data-type="heart" aria-label="Фонарик в форме сердца">
+                        <span class="lantern-type-icon">❤️</span>
+                        <span class="lantern-type-name">Сердечко</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="buttons">
+                <button id="launchBtn" class="btn btn-primary" aria-label="Запустить фонарик с желанием">
+                    <span class="btn-icon">✨</span>
+                    Запустить фонарик
+                </button>
+                <button id="clearBtn" class="btn btn-secondary" aria-label="Очистить небо от фонариков">
+                    Очистить небо
+                </button>
+            </div>
+        </div>
+        
+        <!-- Счетчик и статистика -->
+        <div class="stats">
+            <div class="counter">
+                <span class="counter-icon">🎈</span>
+                <span id="lanternCount">0</span> запущено
+            </div>
+            <div class="hint">
+                Каждый фонарик — шаг к исполнению мечты
+            </div>
+        </div>
+        
+        <!-- Скрытое сообщение -->
+        <div id="secretMessage" class="secret-message" aria-live="polite"></div>
+        
+        <!-- Уведомление -->
+        <div id="notification" class="notification" aria-live="polite"></div>
+    </main>
+    
+    <!-- Аудио элементы (скрытые) -->
+    <audio id="lanternSound" preload="metadata">
+        <!-- Замените lantern-sound.mp3 на свой звуковой файл -->
+        <source src="https://assets.mixkit.co/active_storage/sfx/201/201-preview.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="secretSound" preload="metadata">
+        <!-- Замените secret.mp3 на свой звуковой файл -->
+        <source src="https://assets.mixkit.co/active_storage/sfx/250/250-preview.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script src="script.js"></script>
+</body>
+</html>
